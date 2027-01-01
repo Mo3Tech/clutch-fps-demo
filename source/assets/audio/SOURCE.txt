@@ -1,0 +1,57 @@
+Clutch: where every sound comes from
+====================================
+bank.bin holds all sounds as mono 48 kHz Ogg Opus files back to back, bank.json is their index.
+Both are written by tools/bake-audio.mjs, which layers, filters and levels the material listed here.
+No sound comes from a commercial game. Licences were checked on the pages below (all CC0 1.0, public domain).
+
+Gunshots (fire_*, and the distant layers far_*)
+  The Free Firearm Sound Library ("Prepared SFX Library"), CC0
+  by Ben Jaszczak, Brian Nelson, Kevin Heras and Matthew Nanney
+  https://opengameart.org/content/the-free-firearm-sound-library
+    AK-47 -> fire_ak47             AR-15 -> fire_m4a4, fire_famas        SKS -> fire_galil
+    Walther PPQ -> fire_glock, fire_usp                                  Bersa -> fire_p250
+    1911 -> fire_deagle            Carl Gustav M45 -> fire_mac10         PPSh -> fire_mp9
+    Benelli Nova -> fire_nova      Tikka T3 -> fire_ssg08                Mosin Nagant, Springfield 1917 -> fire_awp
+    Savage 10, Charles Daly and the mid-distance takes of the above -> tails and far_* layers
+
+Footsteps (step_*, jump, land)
+  Fantozzi's Footsteps (Grass/Sand & Stone) by Fantozzi, CC0
+    https://opengameart.org/content/fantozzis-footsteps-grasssand-stone
+  50 RPG sound effects by Kenney, CC0 (boots, cloth, knife draws, latches)
+    https://opengameart.org/content/50-rpg-sound-effects
+  100 CC0 SFX, 100 CC0 metal and wood SFX, 80 CC0 RPG SFX by rubberduck, CC0
+    https://opengameart.org/content/100-cc0-sfx
+    https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+    https://opengameart.org/content/80-cc0-rpg-sfx
+
+Weapon handling (magazines, bolts, pump, shells, draws, scope, pickup, drop, pins)
+  Gun reload sounds by SpringySpringo, CC0        https://opengameart.org/content/gun-reload-sounds
+  Handgun Reload Sound Effect by zer0_sol, CC0    https://opengameart.org/content/handgun-reload-sound-effect
+  Shotgun Reload Sound effects by zer0_sol, CC0   https://opengameart.org/content/shotgun-reload-sound-effects
+  Gun Reload Sound Effects by BMacZero, CC0       https://opengameart.org/content/gun-reload-sound-effects
+  equipment clicks III by LFA, CC0                https://opengameart.org/content/equipment-clicks-iii
+  51 UI sound effects by Kenney, CC0              https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks
+
+Impacts, knife, grenades, explosions, fire
+  The rubberduck and Kenney packs above, plus
+  25 CC0 bang / firework SFX by rubberduck, CC0   https://opengameart.org/content/25-cc0-bang-firework-sfx
+  Sci-Fi Sounds by Kenney, CC0                    https://opengameart.org/content/sci-fi-sounds
+  Chunky Explosion by Joth, CC0                   https://opengameart.org/content/chunky-explosion
+  Swish - bamboo stick weapon swhoshes by qubodup, CC0
+                                                  https://opengameart.org/content/swish-bamboo-stick-weapon-swhoshes
+  Fireplace Sound loop by PagDev, CC0             https://opengameart.org/content/fireplace-sound-loop
+
+Interface
+  Interface Sounds by Kenney, CC0                 https://opengameart.org/content/interface-sounds
+
+Ambience
+  Ambient Bird Sounds by isaiah658, CC0           https://opengameart.org/content/ambient-bird-sounds
+  Wind and the hum of the town are synthesised.
+
+Voice lines (vo_*)
+  Generated offline with the speech voices built into Windows (System.Speech): "Microsoft David" for the
+  counter-terrorists (_ct) and "Microsoft Mark" for the terrorists (_t), then processed to sound like a radio.
+
+Made from scratch in tools/bake-audio.mjs
+  Bomb beeps and keypad, ricochets, shell casings, smoke hiss, helmet "dink", pressure waves and rumbles,
+  round and match stings, menu music (an original piece).

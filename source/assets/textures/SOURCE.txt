@@ -1,0 +1,25 @@
+All textures: Poly Haven (https://polyhaven.com), CC0 / public domain.
+plaster_beige: beige_wall_002
+plaster_clay: clay_plaster
+plaster_white: white_rough_plaster
+plaster_worn: damaged_plaster
+plaster_plain: plastered_wall
+stone_blocks: sandstone_blocks_08
+stone_rough: sandstone_blocks_05
+stone_warm: sandstone_blocks_04
+concrete: concrete_wall_008
+floor_dirt: dirt_floor
+floor_sand: sandy_gravel_02
+floor_pave: pavement_02
+floor_brick: patterned_brick_floor
+floor_tile: large_floor_tiles_02
+wood: weathered_brown_planks
+wood_dark: wood_planks_dirt
+wood_blue: blue_painted_planks
+wood_green: green_rough_planks
+metal_green: green_metal_rust
+metal_corr: corrugated_iron
+metal_rust: rusty_metal_02
+shutter: painted_metal_shutter
+roof: clay_roof_tiles_02
+cloth: rough_linen

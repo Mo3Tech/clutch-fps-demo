@@ -1,0 +1,6 @@
+# Build and editor artifacts
+source/node_modules/
+source/.cache/
+source/dist/
+*.log
+*.tmp
