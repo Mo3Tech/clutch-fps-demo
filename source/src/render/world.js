@@ -30,6 +30,7 @@ export async function buildWorld(map, { anisotropy = 8 } = {}, progress = () => 
   for (const [name, list] of byMat) {
     const s = SURF[name], pos = [], nor = [], uv = [], uv1 = [], base = [], idx = [];
     for (const i of list) {
+      if (L.faces[i].brush?.ghost) continue;
       const f = L.faces[i], c = atlas.charts[i], v0 = pos.length / 3, local = f.own && c.du < 100 && c.dv < 120, turn = local && name.startsWith('wood') && c.dv > c.du * 1.4, ox = local ? (i * 0.377) % 1 : 0, oy = local ? (i * 0.713) % 1 : 0;
       for (const p of f.v) {
         pos.push(p[0], p[1], p[2]); nor.push(...f.n); base.push(f.base);
@@ -65,7 +66,7 @@ export async function buildWorld(map, { anisotropy = 8 } = {}, progress = () => 
     const parts = [d, d.foliage].filter(Boolean), sizes = parts.map(x => x.geometry.attributes.position.count), all = new Float32Array(sizes.reduce((a, b) => a + b, 0) * 3), alln = new Float32Array(all.length); let v = 0;
     for (const x of parts) { all.set(x.geometry.attributes.position.array, v); alln.set(x.geometry.attributes.normal.array, v); v += x.geometry.attributes.position.array.length; }
     const r = placeProp(q, all, alln); v = 0;
-    parts.forEach((x, i) => { const n = sizes[i], key = x.material.name + '|' + (q.x >> 10) + '|' + (q.z >> 10); (blocks.get(key) || blocks.set(key, { mat: x.material, list: [] }).get(key)).list.push({ p: r.p.subarray(v * 3, (v + n) * 3), n: r.n.subarray(v * 3, (v + n) * 3), uv: x.geometry.attributes.uv.array, i: x.geometry.index.array, tint: PROP_TINT[q.name] || [1, 1, 1], light: vlight.subarray((at + v) * 3, (at + v + n) * 3) }); v += n; });
+    parts.forEach((x, i) => { const n = sizes[i], key = x.material.name + '|' + (q.x >> 10) + '|' + (q.z >> 10); if (!q.ghost) (blocks.get(key) || blocks.set(key, { mat: x.material, list: [] }).get(key)).list.push({ p: r.p.subarray(v * 3, (v + n) * 3), n: r.n.subarray(v * 3, (v + n) * 3), uv: x.geometry.attributes.uv.array, i: x.geometry.index.array, tint: PROP_TINT[q.name] || [1, 1, 1], light: vlight.subarray((at + v) * 3, (at + v + n) * 3) }); v += n; });
     at += v;
   }
   if (at !== nV) console.warn(`vertex light mismatch: baked ${nV}, built ${at}`);

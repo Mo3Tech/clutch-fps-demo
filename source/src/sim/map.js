@@ -206,21 +206,23 @@ function decorateWalls(m, R) {
   for (const r of m.runs) {
     const len = r.b - r.a, st = r.style; if (r.roofed || !r.top || !st.windows || len < 150 || r.y1 - r.base < 200) continue;
     const nx = r.n[0], nz = r.n[2], P = (u, o) => nx ? [r.plane + nx * o, u] : [u, r.plane + nz * o];
-    const bx = (u0, u1, y0, y1, o0, o1, mat, o = {}) => { const [ax, az] = P(u0, o0), [cx, cz] = P(u1, o1); m.deco(Math.min(ax, cx), y0, Math.min(az, cz), Math.max(ax, cx), y1, Math.max(az, cz), { mat, base: r.base, texel: 10, ...o }); };
+    let ghost = false; // true for a window that would float in an opening: it keeps its place in the baked light but is never drawn
+    const bx = (u0, u1, y0, y1, o0, o1, mat, o = {}) => { const [ax, az] = P(u0, o0), [cx, cz] = P(u1, o1); m.deco(Math.min(ax, cx), y0, Math.min(az, cz), Math.max(ax, cx), y1, Math.max(az, cz), { mat, base: r.base, texel: 10, ...o }).ghost = ghost; };
     const yaw = nx > 0 ? HALF : nx < 0 ? -HALF : nz > 0 ? 0 : Math.PI, n = Math.floor((len - 60) / 150), step = len / Math.max(1, n);
     for (let i = 0; i < n; i++) {
       const u = r.a + step * (i + 0.5) + (R() - 0.5) * 24, roll = R(), w = 21 + (R() * 3 | 0) * 3, sill = r.base + 108 + (R() * 3 | 0) * 8, h = 58;
       if (sill + h + 30 > r.y1) continue;
+      ghost = sill - 7 < r.y0; // this wall only starts above an arch
       if (roll < 0.66) {
         bx(u - w - 5, u + w + 5, sill - 7, sill, 0, 8, 'concrete'); bx(u - w - 5, u + w + 5, sill + h, sill + h + 7, 0, 5, 'concrete'); bx(u - w - 5, u - w, sill, sill + h, 0, 4, 'concrete'); bx(u + w, u + w + 5, sill, sill + h, 0, 4, 'concrete');
         bx(u - w, u + w, sill, sill + h, 0, 0.8, 'glass'); const shut = R() < 0.35, mat = wood[st.windows];
         if (shut) { bx(u - w, u - 0.6, sill + 1, sill + h - 1, 1, 3.2, mat); bx(u + 0.6, u + w, sill + 1, sill + h - 1, 1, 3.2, mat); }
         else { bx(u - 1, u + 1, sill, sill + h, 0.8, 2.2, mat); bx(u - w, u + w, sill + h * 0.5 - 1, sill + h * 0.5 + 1, 0.8, 2.2, mat); bx(u - w * 2 - 5, u - w - 5, sill, sill + h, 0, 2.6, mat); bx(u + w + 5, u + w * 2 + 5, sill, sill + h, 0, 2.6, mat); }
-        if (roll < 0.14) { const [x, z] = P(u, 0); m.props.push({ name: 'exterior_aircon_unit', x, y: sill - 46, z, w: 0, h: 26, d: 0, yaw, mount: 'wall' }); }
+        if (roll < 0.14) { const [x, z] = P(u, 0); m.props.push({ name: 'exterior_aircon_unit', x, y: sill - 46, z, w: 0, h: 26, d: 0, yaw, mount: 'wall', ghost }); }
       } else if (roll < 0.84 && !r.ramp && r.touches) { // closed door
         bx(u - 27, u - 21, r.base, r.base + 98, 0, 6, 'concrete'); bx(u + 21, u + 27, r.base, r.base + 98, 0, 6, 'concrete'); bx(u - 29, u + 29, r.base + 98, r.base + 107, 0, 8, 'concrete'); bx(u - 21, u + 21, r.base, r.base + 98, 0, 4.2, R() < 0.3 ? 'shutter' : wood[st.windows]);
         const [x, z] = P(u + 38, 0); m.props.push({ name: 'industrial_wall_lamp', x, y: r.base + 104, z, w: 0, h: 15, d: 0, yaw, mount: 'wall' });
-      } else if (roll > 0.94) { const [x, z] = P(u, 0); m.props.push({ name: 'utility_box_01', x, y: r.base + 40, z, w: 0, h: 34, d: 0, yaw, mount: 'wall' }); }
+      } else if (roll > 0.94) { const [x, z] = P(u, 0); m.props.push({ name: 'utility_box_01', x, y: r.base + 40, z, w: 0, h: 34, d: 0, yaw, mount: 'wall', ghost }); }
     }
   }
 }

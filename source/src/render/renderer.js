@@ -74,7 +74,7 @@ export class Renderer {
         float l = dot( c, vec3( 0.2126, 0.7152, 0.0722 ) ); c = mix( vec3( l ), c, 1.10 - dead * 0.75 );
         c = mix( c, c * vec3( 1.03, 1.0, 0.955 ), 0.6 );
         c = mix( c, vec3( 0.55, 0.02, 0.0 ), hurt * smoothstep( 0.12, 0.62, dot( q, q ) * 1.6 ) * 0.7 );
-        c = pow( c, vec3( 1.0 / 2.2 ) ); c = mix( c, flashTint, flash ); c += ( hash( gl_FragCoord.xy ) - 0.5 ) / 255.0 * 1.5;
+        c = pow( max( c, 0.0 ), vec3( 1.0 / 2.2 ) ); c = mix( c, flashTint, flash ); c += ( hash( gl_FragCoord.xy ) - 0.5 ) / 255.0 * 1.5;
         gl_FragColor = vec4( c, 1.0 ); }`, { tScene: { value: null }, tBloom: { value: null }, tFx: { value: null }, px: { value: new THREE.Vector2() }, exposure: { value: 1 }, flash: { value: 0 }, flashTint: { value: new THREE.Vector3(1, 1, 1) }, hurt: { value: 0 }, dead: { value: 0 }, vignette: { value: 0.3 }, time: { value: 0 }, hasFx: { value: 0 } });
   }
 

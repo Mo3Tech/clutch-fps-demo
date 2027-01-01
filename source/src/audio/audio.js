@@ -256,9 +256,9 @@ export class AudioSystem {
       f[i] = 22000 * (380 / 22000) ** Math.min(1, e * 1.15);
     }
     for (const [param, curve] of [[this.deafNodes.gain, g], [this.deafNodes.freq, f]]) {
+      // the parameter keeps the curve's last value. Scheduling anything right after it can throw: the browser starts the curve a moment late
       param.cancelScheduledValues(now);
       param.setValueCurveAtTime(curve, now, len);
-      param.setValueAtTime(curve[n - 1], end + .001);
     }
     if (this._ring) { this._ring.g.gain.cancelScheduledValues(now); this._ring.g.gain.setTargetAtTime(0, now, .05); for (const o of this._ring.o) o.stop(now + .4); }
     const env = c.createGain(), oscs = [], level = .055 * s;

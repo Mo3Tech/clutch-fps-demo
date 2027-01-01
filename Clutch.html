@@ -37,7 +37,7 @@ button,select,input{font:inherit;color:inherit}
 #vital{left:1.4em;bottom:1.1em;display:flex;gap:1.5em;align-items:flex-end;background:linear-gradient(90deg,rgba(12,14,17,.66),rgba(12,14,17,0));padding:.45em 3.5em .4em .9em}
 .v{display:flex;align-items:center;gap:.5em}.v b{font-size:2.7em;line-height:.9;font-weight:600;min-width:1.65em}.v svg{width:1.5em;height:1.5em;fill:#fff;opacity:.9}.v s{display:block;width:6.2em;height:.28em;background:rgba(255,255,255,.2);position:relative;text-decoration:none}.v s u{position:absolute;inset:0;background:#fff;transform-origin:left}
 #vital.low .hp b,#vital.low .hp svg{color:var(--bad);fill:var(--bad)}#vital.low .hp s u{background:var(--bad)}
-#money{left:1.5em;bottom:5.6em;font-size:1.5em;font-weight:600;color:#b7e07d}#money small{display:block;font-size:.6em;color:#fff;opacity:.75;font-weight:400}
+#money{left:.95em;bottom:5.6em;font-size:1.5em;font-weight:600;color:#b7e07d}#money small{display:block;font-size:.6em;color:#fff;opacity:.75;font-weight:400}
 #right{right:1.4em;bottom:1.1em;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:.25em}
 .slot{display:flex;align-items:center;justify-content:flex-end;gap:.6em;opacity:.45;height:2.1em}.slot img{height:2em;max-width:9em;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.7))}.slot.on{opacity:1}.slot.on img{height:2.7em;max-width:11em}.slot.on{height:2.8em}.slot kbd{font:inherit;font-size:.8em;opacity:.75;width:1em}
 .slot .n{display:flex;gap:.3em}.slot .n img.off{opacity:.45}
@@ -46,11 +46,12 @@ button,select,input{font:inherit;color:inherit}
 /* feed */
 #feed{right:1.1em;top:1.1em;display:flex;flex-direction:column;align-items:flex-end;gap:.28em}
 .k{display:flex;align-items:center;gap:.5em;background:rgba(14,16,19,.66);padding:.28em .7em;border-radius:.22em;border:2px solid transparent;font-weight:600;transition:opacity .5s}.k.mine{border-color:#d8352a}.k img{height:1.45em;max-width:5em;object-fit:contain}.k .T{color:var(--t)}.k .CT{color:var(--ct)}.k svg{height:1.25em;width:1.25em;fill:#fff}
-#radio{left:1.5em;bottom:10.5em;display:flex;flex-direction:column;gap:.2em;font-size:1.02em}#radio div{transition:opacity .6s}#radio .T{color:var(--t)}#radio .CT{color:var(--ct)}
+#radio{left:1.4em;bottom:11.6em;display:flex;flex-direction:column;gap:.2em;font-size:1.02em}#radio div{transition:opacity .6s}#radio .T{color:var(--t)}#radio .CT{color:var(--ct)}
+#money,#radio,#place{text-shadow:0 0 .3em rgba(0,0,0,.85),0 1px 2px rgba(0,0,0,.8)}
 /* centre messages */
 #banner{left:50%;top:15%;transform:translateX(-50%);min-width:25em;text-align:center;background:linear-gradient(90deg,transparent,rgba(12,14,17,.8) 18%,rgba(12,14,17,.8) 82%,transparent);padding:.7em 5em;transition:opacity .35s}#banner b{display:block;font-size:2.1em;font-weight:600;color:var(--c,#fff);letter-spacing:.01em}#banner span{font-size:1.1em;color:#fff;opacity:.9}
 #hint{left:50%;top:66%;transform:translateX(-50%);font-size:1.25em;background:rgba(12,14,17,.55);padding:.3em .8em;border-radius:.25em}
-#prog{left:50%;top:60%;transform:translateX(-50%);width:21em;text-align:center}#prog p{margin-bottom:.35em;font-size:1.1em}#prog s{display:block;height:.5em;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35)}#prog s u{display:block;height:100%;background:#fff;transform-origin:left}
+#prog{left:50%;top:33%;transform:translateX(-50%);width:23em;text-align:center;background:rgba(12,14,17,.62);padding:.5em .9em .75em;border-radius:.25em}#prog p{margin-bottom:.35em;font-size:1.1em}#prog s{display:block;height:.5em;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35)}#prog s u{display:block;height:100%;background:#fff;transform-origin:left}
 .tag{position:absolute;left:0;top:0;text-align:center;font-size:.95em;white-space:nowrap;color:var(--c);will-change:transform}.tag:after{content:"";display:block;width:.5em;height:.5em;margin:.15em auto 0;background:var(--c);transform:rotate(45deg)}
 .hitdir{left:50%;top:50%;width:26em;height:26em;margin:-13em;border-radius:50%;background:conic-gradient(from -22deg,transparent 0,rgba(235,40,25,.95) 22deg,transparent 44deg);-webkit-mask:radial-gradient(circle,transparent 76%,#000 77%,#000 88%,transparent 89%);mask:radial-gradient(circle,transparent 76%,#000 77%,#000 88%,transparent 89%)}
 #spec{left:50%;bottom:1.2em;transform:translateX(-50%);background:var(--bg);padding:.6em 1.6em;text-align:center;border-bottom:3px solid var(--c)}#spec b{font-size:1.5em;color:var(--c)}#spec div{color:var(--dim);font-size:.9em}
@@ -96,7 +97,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     };
   })();
 
-  // C:/Users/user/AppData/Local/Temp/opencode/clutch-deps/node_modules/three/build/three.core.js
+  // node_modules/three/build/three.core.js
   var REVISION = "188";
   var CullFaceNone = 0;
   var CullFaceBack = 1;
@@ -19534,7 +19535,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     }
   }
 
-  // C:/Users/user/AppData/Local/Temp/opencode/clutch-deps/node_modules/three/build/three.module.js
+  // node_modules/three/build/three.module.js
   function WebGLAnimation() {
     let context = null;
     let isAnimating = false;
@@ -32205,14 +32206,16 @@ void main() {
       const len = r.b - r.a, st = r.style;
       if (r.roofed || !r.top || !st.windows || len < 150 || r.y1 - r.base < 200) continue;
       const nx = r.n[0], nz = r.n[2], P = (u, o) => nx ? [r.plane + nx * o, u] : [u, r.plane + nz * o];
+      let ghost = false;
       const bx2 = (u0, u1, y0, y1, o0, o1, mat, o = {}) => {
         const [ax, az] = P(u0, o0), [cx, cz] = P(u1, o1);
-        m.deco(Math.min(ax, cx), y0, Math.min(az, cz), Math.max(ax, cx), y1, Math.max(az, cz), { mat, base: r.base, texel: 10, ...o });
+        m.deco(Math.min(ax, cx), y0, Math.min(az, cz), Math.max(ax, cx), y1, Math.max(az, cz), { mat, base: r.base, texel: 10, ...o }).ghost = ghost;
       };
       const yaw = nx > 0 ? HALF : nx < 0 ? -HALF : nz > 0 ? 0 : Math.PI, n = Math.floor((len - 60) / 150), step = len / Math.max(1, n);
       for (let i = 0; i < n; i++) {
         const u = r.a + step * (i + 0.5) + (R2() - 0.5) * 24, roll = R2(), w = 21 + (R2() * 3 | 0) * 3, sill = r.base + 108 + (R2() * 3 | 0) * 8, h = 58;
         if (sill + h + 30 > r.y1) continue;
+        ghost = sill - 7 < r.y0;
         if (roll < 0.66) {
           bx2(u - w - 5, u + w + 5, sill - 7, sill, 0, 8, "concrete");
           bx2(u - w - 5, u + w + 5, sill + h, sill + h + 7, 0, 5, "concrete");
@@ -32231,7 +32234,7 @@ void main() {
           }
           if (roll < 0.14) {
             const [x, z] = P(u, 0);
-            m.props.push({ name: "exterior_aircon_unit", x, y: sill - 46, z, w: 0, h: 26, d: 0, yaw, mount: "wall" });
+            m.props.push({ name: "exterior_aircon_unit", x, y: sill - 46, z, w: 0, h: 26, d: 0, yaw, mount: "wall", ghost });
           }
         } else if (roll < 0.84 && !r.ramp && r.touches) {
           bx2(u - 27, u - 21, r.base, r.base + 98, 0, 6, "concrete");
@@ -32242,7 +32245,7 @@ void main() {
           m.props.push({ name: "industrial_wall_lamp", x, y: r.base + 104, z, w: 0, h: 15, d: 0, yaw, mount: "wall" });
         } else if (roll > 0.94) {
           const [x, z] = P(u, 0);
-          m.props.push({ name: "utility_box_01", x, y: r.base + 40, z, w: 0, h: 34, d: 0, yaw, mount: "wall" });
+          m.props.push({ name: "utility_box_01", x, y: r.base + 40, z, w: 0, h: 34, d: 0, yaw, mount: "wall", ghost });
         }
       }
     }
@@ -33250,6 +33253,7 @@ varying vec3 vProbeW; ${vm ? "uniform mat4 uVmProj;" : ""}`);
     for (const [name, list] of byMat) {
       const s = SURF[name], pos = [], nor = [], uv = [], uv1 = [], base = [], idx = [];
       for (const i of list) {
+        if (L.faces[i].brush?.ghost) continue;
         const f = L.faces[i], c = atlas.charts[i], v0 = pos.length / 3, local = f.own && c.du < 100 && c.dv < 120, turn = local && name.startsWith("wood") && c.dv > c.du * 1.4, ox = local ? i * 0.377 % 1 : 0, oy = local ? i * 0.713 % 1 : 0;
         for (const p of f.v) {
           pos.push(p[0], p[1], p[2]);
@@ -33314,7 +33318,7 @@ varying vec3 vProbeW; ${vm ? "uniform mat4 uVmProj;" : ""}`);
       v = 0;
       parts.forEach((x, i) => {
         const n = sizes[i], key = x.material.name + "|" + (q.x >> 10) + "|" + (q.z >> 10);
-        (blocks.get(key) || blocks.set(key, { mat: x.material, list: [] }).get(key)).list.push({ p: r.p.subarray(v * 3, (v + n) * 3), n: r.n.subarray(v * 3, (v + n) * 3), uv: x.geometry.attributes.uv.array, i: x.geometry.index.array, tint: PROP_TINT[q.name] || [1, 1, 1], light: vlight.subarray((at2 + v) * 3, (at2 + v + n) * 3) });
+        if (!q.ghost) (blocks.get(key) || blocks.set(key, { mat: x.material, list: [] }).get(key)).list.push({ p: r.p.subarray(v * 3, (v + n) * 3), n: r.n.subarray(v * 3, (v + n) * 3), uv: x.geometry.attributes.uv.array, i: x.geometry.index.array, tint: PROP_TINT[q.name] || [1, 1, 1], light: vlight.subarray((at2 + v) * 3, (at2 + v + n) * 3) });
         v += n;
       });
       at2 += v;
@@ -33492,7 +33496,7 @@ varying vec3 vProbeW; ${vm ? "uniform mat4 uVmProj;" : ""}`);
         float l = dot( c, vec3( 0.2126, 0.7152, 0.0722 ) ); c = mix( vec3( l ), c, 1.10 - dead * 0.75 );
         c = mix( c, c * vec3( 1.03, 1.0, 0.955 ), 0.6 );
         c = mix( c, vec3( 0.55, 0.02, 0.0 ), hurt * smoothstep( 0.12, 0.62, dot( q, q ) * 1.6 ) * 0.7 );
-        c = pow( c, vec3( 1.0 / 2.2 ) ); c = mix( c, flashTint, flash ); c += ( hash( gl_FragCoord.xy ) - 0.5 ) / 255.0 * 1.5;
+        c = pow( max( c, 0.0 ), vec3( 1.0 / 2.2 ) ); c = mix( c, flashTint, flash ); c += ( hash( gl_FragCoord.xy ) - 0.5 ) / 255.0 * 1.5;
         gl_FragColor = vec4( c, 1.0 ); }`, { tScene: { value: null }, tBloom: { value: null }, tFx: { value: null }, px: { value: new Vector2() }, exposure: { value: 1 }, flash: { value: 0 }, flashTint: { value: new Vector3(1, 1, 1) }, hurt: { value: 0 }, dead: { value: 0 }, vignette: { value: 0.3 }, time: { value: 0 }, hasFx: { value: 0 } });
     }
     setSize(w, h) {
@@ -35798,7 +35802,6 @@ varying vec3 vProbeW; ${vm ? "uniform mat4 uVmProj;" : ""}`);
       for (const [param, curve2] of [[this.deafNodes.gain, g], [this.deafNodes.freq, f]]) {
         param.cancelScheduledValues(now);
         param.setValueCurveAtTime(curve2, now, len);
-        param.setValueAtTime(curve2[n - 1], end + 1e-3);
       }
       if (this._ring) {
         this._ring.g.gain.cancelScheduledValues(now);
@@ -38372,8 +38375,9 @@ float wHeight(vec2 uv) {                                   // micro relief in in
     /* glsl */
     `
 {
-  wKind = floor(vSurf.w * 7.97 + 0.5); wRgh = vSurf.x; wMet = vSurf.y; wAO = vTint.a;
-  vec3 base = pow(vTint.rgb, vec3(2.2)); float W = vSurf.z;
+  // MSAA extrapolates varyings at triangle edges: clamp them, pow() of a negative colour is NaN and sparkles
+  wKind = floor(vSurf.w * 7.97 + 0.5); wRgh = vSurf.x; wMet = vSurf.y; wAO = saturate(vTint.a);
+  vec3 base = pow(max(vTint.rgb, 0.0), vec3(2.2)); float W = vSurf.z;
   if (wKind != 4.0) {
     vec4 a = texture2D(tSurf, vWUv * 0.21), b = texture2D(tSurf, vWUv.yx * 0.057 + vec2(0.31, 0.77));
     float ed = min(vEdge.x, min(vEdge.y, vEdge.z)), brk = a.g * 0.55 + b.g * 0.75 - 0.15, aa = fwidth(ed) + 0.003;
@@ -39906,8 +39910,9 @@ float hHeight(vec3 p, vec3 w) { return hTex(p.zy) * w.x + hTex(p.zx + 0.37) * w.
         "#include <color_fragment>",
         /* glsl */
         `#include <color_fragment>
-      hKind = floor(vSurf.w * 8.0 + 0.5); wAO = vTint.a; vec3 hW = pow(abs(normalize(vRestN)), vec3(4.0)); hW /= hW.x + hW.y + hW.z;
-      vec3 hCol = pow(vTint.rgb, vec3(2.2)); float hS = texture2D(tCloth, vRest.zy * 0.11).b, hG = texture2D(tCloth, vRest.zy * 0.05 + 0.2).r; float hH0 = hHeight(vRest, hW);
+      // MSAA extrapolates varyings at triangle edges: clamp them, pow() of a negative colour is NaN and sparkles
+      hKind = floor(vSurf.w * 8.0 + 0.5); wAO = saturate(vTint.a); vec3 hW = pow(abs(normalize(vRestN)), vec3(4.0)); hW /= hW.x + hW.y + hW.z;
+      vec3 hCol = pow(max(vTint.rgb, 0.0), vec3(2.2)); float hS = texture2D(tCloth, vRest.zy * 0.11).b, hG = texture2D(tCloth, vRest.zy * 0.05 + 0.2).r; float hH0 = hHeight(vRest, hW);
       hCol *= hKind == 1.0 ? 0.55 + hH0 * 46.0 : hKind == 0.0 ? 0.72 + hH0 * 40.0 : 1.0; float hN = texture2D(tCloth, vRest.yz * 0.16 + vRest.x * 0.05).a; if (hKind == 2.0) hCol *= 0.93 + hN * 0.14; else hCol *= 0.85 + hG * 0.3; if (hKind == 0.0) hCol += hS * 0.012;
       diffuseColor.rgb = hCol;`
       );

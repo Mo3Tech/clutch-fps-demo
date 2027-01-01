@@ -11,7 +11,7 @@ import { Worker, isMainThread, parentPort, workerData } from 'node:worker_thread
 import { B, NB, BIND, bind, GRIP_R, GRIP_R_AXIS, GRIP_L, GRIP_L_AXIS } from '../src/art/soldier-rig.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const DEPS = process.env.SOLDIER_DEPS || 'C:\\Users\\user\\AppData\\Local\\Temp\\opencode\\clutch-work\\soldier\\node_modules';
+const DEPS = process.env.SOLDIER_DEPS || path.join(os.tmpdir(), 'opencode', 'clutch-work', 'soldier', 'node_modules');
 
 // =============================================================================================== maths and noise
 const sq = Math.sqrt, abs = Math.abs, min = Math.min, max = Math.max, sin = Math.sin, cos = Math.cos, PI = Math.PI, D = PI / 180;

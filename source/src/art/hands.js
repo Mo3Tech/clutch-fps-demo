@@ -21,8 +21,9 @@ function gloveMaterial(name) {
     let f = s.fragmentShader;
     f = inject(f, '#include <common>', '#include <common>\n' + FRAG);
     f = inject(f, '#include <color_fragment>', /* glsl */`#include <color_fragment>
-      hKind = floor(vSurf.w * 8.0 + 0.5); wAO = vTint.a; vec3 hW = pow(abs(normalize(vRestN)), vec3(4.0)); hW /= hW.x + hW.y + hW.z;
-      vec3 hCol = pow(vTint.rgb, vec3(2.2)); float hS = texture2D(tCloth, vRest.zy * 0.11).b, hG = texture2D(tCloth, vRest.zy * 0.05 + 0.2).r; float hH0 = hHeight(vRest, hW);
+      // MSAA extrapolates varyings at triangle edges: clamp them, pow() of a negative colour is NaN and sparkles
+      hKind = floor(vSurf.w * 8.0 + 0.5); wAO = saturate(vTint.a); vec3 hW = pow(abs(normalize(vRestN)), vec3(4.0)); hW /= hW.x + hW.y + hW.z;
+      vec3 hCol = pow(max(vTint.rgb, 0.0), vec3(2.2)); float hS = texture2D(tCloth, vRest.zy * 0.11).b, hG = texture2D(tCloth, vRest.zy * 0.05 + 0.2).r; float hH0 = hHeight(vRest, hW);
       hCol *= hKind == 1.0 ? 0.55 + hH0 * 46.0 : hKind == 0.0 ? 0.72 + hH0 * 40.0 : 1.0; float hN = texture2D(tCloth, vRest.yz * 0.16 + vRest.x * 0.05).a; if (hKind == 2.0) hCol *= 0.93 + hN * 0.14; else hCol *= 0.85 + hG * 0.3; if (hKind == 0.0) hCol += hS * 0.012;
       diffuseColor.rgb = hCol;`);
     f = inject(f, '#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = clamp(vSurf.x + (hG - 0.5) * 0.16, 0.2, 1.0);');

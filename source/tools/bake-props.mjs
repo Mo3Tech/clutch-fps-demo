@@ -10,6 +10,7 @@
 //
 // Every opaque prop lives in one of a few texture atlases, so a whole map of props costs a few draw calls.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -17,7 +18,7 @@ import { deflateRawSync } from 'node:zlib';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i < 0 ? d : process.argv[i + 1]; };
-const WORK = 'C:/Users/user/AppData/Local/Temp/opencode/clutch-work/props';
+const WORK = path.join(os.tmpdir(), 'opencode/clutch-work/props').replaceAll('\\', '/');
 const SRC = arg('src', WORK + '/dl'), DEPS = arg('deps', WORK + '/deps');
 const ONLY = (arg('only', '') || '').split(',').filter(Boolean);
 const FINAL = path.join(root, 'assets/props'), OUT = path.join(DEPS, '../out');      // baked to OUT, swapped in at the very end

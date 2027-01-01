@@ -3,12 +3,13 @@
 // Paths are resolved from the source folder (the parent of tools/).
 // three + esbuild are looked up in source/node_modules first, then in $CLUTCH_DEPS/node_modules.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DEFAULT_DEPS = 'C:\\Users\\user\\AppData\\Local\\Temp\\opencode\\clutch-deps';
+const DEFAULT_DEPS = path.join(os.tmpdir(), 'opencode', 'clutch-deps');
 
 function depsDir() {
   for (const d of [root, process.env.CLUTCH_DEPS, DEFAULT_DEPS]) {

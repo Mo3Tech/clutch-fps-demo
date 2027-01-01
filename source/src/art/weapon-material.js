@@ -45,8 +45,9 @@ float wHeight(vec2 uv) {                                   // micro relief in in
 `;
 const COLOR = /* glsl */`
 {
-  wKind = floor(vSurf.w * 7.97 + 0.5); wRgh = vSurf.x; wMet = vSurf.y; wAO = vTint.a;
-  vec3 base = pow(vTint.rgb, vec3(2.2)); float W = vSurf.z;
+  // MSAA extrapolates varyings at triangle edges: clamp them, pow() of a negative colour is NaN and sparkles
+  wKind = floor(vSurf.w * 7.97 + 0.5); wRgh = vSurf.x; wMet = vSurf.y; wAO = saturate(vTint.a);
+  vec3 base = pow(max(vTint.rgb, 0.0), vec3(2.2)); float W = vSurf.z;
   if (wKind != 4.0) {
     vec4 a = texture2D(tSurf, vWUv * 0.21), b = texture2D(tSurf, vWUv.yx * 0.057 + vec2(0.31, 0.77));
     float ed = min(vEdge.x, min(vEdge.y, vEdge.z)), brk = a.g * 0.55 + b.g * 0.75 - 0.15, aa = fwidth(ed) + 0.003;
